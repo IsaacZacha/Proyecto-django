@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-4">
+    <h1>{{tipopagina}}</h1>
+    <div class="row">
+        {% for task in tasks %}
+        <div class="col-md-4 mb-3">
+            <div class="card card-body">
+                <h2 class="{% if task.important %}fw-bold text-success{% endif %}">{{task.title}}</h2>
+                <p>{{task.description}}</p>
+                <p>{{task.user.username}}</p>
+                {% if task.datecompleted %}
+                <p>Completado: {{task.datecompleted|date:'M d Y H:i'}}</p>
+                {% endif %}
+                <a href="{% url 'task_detail' task.id %}" class="btn btn-primary">Detail</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container col-md-4 offset-md-4 mt-5">
+    <h1>{{task.title}}</h1>
+    {% if error %}<p class="text-danger">{{error}}</p>{% endif %}
+    
+    <form method="POST" class="card card-body mb-3">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button class="btn btn-primary">Update</button>
+    </form>
+
+    <div class="d-flex gap-2">
+        <form action="{% url 'complete_task' task.id %}" method="POST">
+            {% csrf_token %}
+            <button class="btn btn-success">Complete</button>
+        </form>
+        <form action="{% url 'delete_task' task.id %}" method="POST">
+            {% csrf_token %}
+            <button class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+</main>
+{% endblock %}

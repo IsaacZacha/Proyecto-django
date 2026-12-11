@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container col-md-4 offset-md-4 mt-5">
+    <form action="/signin/" method="POST" class="card card-body">
+        <h1>Signin</h1>
+        {% if error %}<p class="text-danger">{{error}}</p>{% endif %}
+        {% csrf_token %}
+        {{form.as_p}}
+        <button class="btn btn-primary">Signin</button>
+    </form>
+</main>
+{% endblock %}
